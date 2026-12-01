@@ -36,6 +36,8 @@ jobs:
             exit 1
           fi
       - run: npm ci
+      - name: Test deployment retry policy
+        run: node tests/deploy-retry.test.mjs
       - name: Test importer failure protection
         run: python -m unittest discover -s tests -p 'test_timetable_import.py'
       - name: Download, validate and stage both official feeds
@@ -72,7 +74,7 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: '8b1af56f99b3399fb37f15039d3422b7'
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-        run: node --import ./scripts/sites-env.mjs node_modules/wrangler/bin/wrangler.js deploy --config dist/server/wrangler.json
+        run: node scripts/deploy-with-retry.mjs
       - name: Check hosted coverage matches this build
         run: |
           node --input-type=module - <<'JS'

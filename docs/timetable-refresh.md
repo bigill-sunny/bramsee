@@ -44,3 +44,5 @@ npm run test:journeys
 ```
 
 Roll back a bad data release by restoring public/data from a known-good Git commit in a clean checkout and deploying that build, provided the restored timetable still covers the intended dates. Do not restore or overwrite live database files.
+
+Deployment now retries temporary API/network failures up to three times after 15, 30 and 60 seconds. Authentication and configuration errors stop immediately. Tests cover recovery, retry limits and permission failures. The previous deployed site remains available during a failed publish; no database migration runs in this job.
